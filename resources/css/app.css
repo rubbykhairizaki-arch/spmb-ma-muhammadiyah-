@@ -1,0 +1,161 @@
+@import url('https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800|newsreader:400,500,600,600i|playfair-display:600,600i,700&display=swap');
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../js';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Plus Jakarta Sans', 'Instrument Sans', ui-sans-serif, system-ui,
+        sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    --font-serif:
+        'Newsreader', 'Playfair Display', Georgia, Cambria, 'Times New Roman',
+        Times, serif;
+
+    /* Identitas Warna Biru Muhammadiyah & Permukaan Editorial */
+    --color-muh-navy: #002855;
+    --color-muh-royal: #003b73;
+    --color-muh-hover: #00509d;
+    --color-muh-sun: #f59e0b;
+    --color-muh-sun-light: #fbbf24;
+    --color-canvas-warm: #fafaf8;
+    --color-canvas-ice: #f4f7fb;
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+    --background: #ffffff;
+    --foreground: #0f172a;
+    --card: #ffffff;
+    --card-foreground: #0f172a;
+    --popover: #ffffff;
+    --popover-foreground: #0f172a;
+    --primary: #003b73;
+    --primary-foreground: #ffffff;
+    --secondary: #f4f7fb;
+    --secondary-foreground: #002855;
+    --muted: #fafaf8;
+    --muted-foreground: #475569;
+    --accent: #f4f7fb;
+    --accent-foreground: #002855;
+    --destructive: #e11d48;
+    --destructive-foreground: #ffffff;
+    --border: #e2e8f0;
+    --input: #cbd5e1;
+    --ring: #00509d;
+    --chart-1: #003b73;
+    --chart-2: #00509d;
+    --chart-3: #f59e0b;
+    --chart-4: #10b981;
+    --chart-5: #e11d48;
+    --radius: 0.625rem;
+    --sidebar: #002855;
+    --sidebar-foreground: #f8fafc;
+    --sidebar-primary: #f59e0b;
+    --sidebar-primary-foreground: #002855;
+    --sidebar-accent: #003b73;
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: #003b73;
+    --sidebar-ring: #fbbf24;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        background-color: #ffffff;
+        color-scheme: light;
+    }
+
+    body {
+        @apply bg-white text-slate-900 font-sans antialiased;
+    }
+}
+
+/* Penataan cetak resmi A4 untuk Bukti Pendaftaran SPMB */
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 12mm;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    #spmb-print-root,
+    #spmb-print-root * {
+        visibility: visible !important;
+    }
+
+    #spmb-print-root {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+}
